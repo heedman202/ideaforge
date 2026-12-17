@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdeaForge: swipe through app ideas Claude imagines and draws</title>
+<meta name="description" content="IdeaForge is an AI app that imagines app ideas, draws each one, learns what you like, and builds clickable previews. It runs inside Claude.">
+<meta property="og:title" content="IdeaForge">
+<meta property="og:description" content="Swipe through app ideas Claude imagines and draws for you.">
+<meta property="og:image" content="https://heedman202.github.io/ideaforge/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0c10;--bg2:#13141b;--fg:#f4f3f8;--mu:#a3a3b1;--bd:rgba(255,255,255,.12);--ac:#a99bff;--g:clamp(20px,5vw,64px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 "Inter Tight",Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 var(--g)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-size:15px}
+nav b{font-weight:600;letter-spacing:-.01em}nav a{color:var(--mu);text-decoration:none}nav a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;padding:clamp(30px,7vw,90px) 0 clamp(40px,7vw,80px)}
+.hero img.icon{width:76px;height:76px;border-radius:18px;display:block;margin-bottom:26px}
+h1{font-size:clamp(46px,7.4vw,96px);line-height:.94;letter-spacing:-.055em;font-weight:600}
+.lede{font-size:clamp(19px,1.8vw,22px);color:var(--mu);margin:22px 0 30px;max-width:30ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;border:1px solid var(--bd);text-decoration:none;font-weight:500}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.btn:hover{border-color:var(--mu)}
+.note{font-size:14px;color:var(--mu);margin-top:16px;max-width:46ch}
+.shot{border-radius:22px;overflow:hidden;border:1px solid var(--bd);background:var(--bg2);box-shadow:0 40px 100px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:clamp(50px,8vw,100px) 0;border-top:1px solid var(--bd)}
+h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.045em;line-height:1;font-weight:600;margin-bottom:18px}
+.sub{color:var(--mu);max-width:58ch;margin-bottom:40px;font-size:19px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps h3,.feat h3{font-size:20px;letter-spacing:-.02em;font-weight:600;margin-bottom:8px}
+.steps p,.feat p{color:var(--mu)}
+.steps span{display:block;color:var(--ac);font-size:14px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;margin-top:24px}
+.pair+.pair{margin-top:clamp(40px,6vw,72px)}
+.pair.flip .shot{order:2}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 40px}
+.req{display:grid;gap:0}
+.req div{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--bd)}
+.req div:first-child{border-top:0}
+.req b{font-weight:600}.req p{color:var(--mu)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);margin-left:8px;vertical-align:2px;font-weight:500}
+.tag.need{border-color:var(--ac);color:var(--ac)}
+footer{padding:40px 0 60px;color:var(--mu);font-size:15px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media(max-width:860px){.hero,.pair{grid-template-columns:1fr}.pair.flip .shot{order:0}.steps,.feat{grid-template-columns:1fr}.req div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>✱ ideaforge.</b><a href="https://github.com/heedman202">More projects</a></nav>
+
+<header class="hero">
+  <div>
+    <img class="icon" src="images/icon.png" alt="">
+    <h1>What will you build next?</h1>
+    <p class="lede">IdeaForge imagines app ideas, draws each one, and learns what you like as you swipe.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://claude.ai/artifact/Aew5rreV8n5266fmkHUL9m">Open IdeaForge in Claude</a>
+      <a class="btn" href="#needs">What you need</a>
+    </div>
+    <p class="note">IdeaForge runs inside Claude. You sign in with your own Claude account, and your ideas and taste are saved privately to it.</p>
+  </div>
+  <div class="shot"><img src="images/discover.jpg" alt="An idea card in IdeaForge: a drawing of graded papers and a mirror above the question 'Is your grading consistent across students?', with buttons to pass, skip, save or like"></div>
+</header>
+
+<section>
+  <h2>How it works</h2>
+  <p class="sub">Every idea comes with its own picture, written by Claude for that idea, not picked from a template.</p>
+  <div class="steps">
+    <div><span>01</span><h3>Swipe</h3><p>Like an idea, pass on it, save it or skip it. Use the arrow keys, buttons or a swipe. Every choice can be undone.</p></div>
+    <div><span>02</span><h3>It learns</h3><p>Each reaction shapes the next batch. Say why you liked or passed, and it learns faster. <b>Your taste</b> shows what it has learned, and you can correct it.</p></div>
+    <div><span>03</span><h3>Make it real</h3><p>Open an idea to change it, branch it, research it or try a clickable preview. Turn the best ones into a product page and a build plan.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Built around you</h2>
+  <div class="pair">
+    <div class="shot"><img src="images/new.jpg" alt="The 'What should we imagine?' panel with For you and Surprise me options, a novelty slider, and saved exclusions: Crypto, Real estate, Gambling"></div>
+    <div class="feat" style="grid-template-columns:1fr">
+      <div><h3>For you, or Surprise me</h3><p>Get ideas shaped by your interests and past reactions, or a broad random batch that ignores your taste.</p></div>
+      <div><h3>Topics it should skip</h3><p>Add topics to leave out, like "real estate." They're saved and applied to every batch from then on.</p></div>
+      <div><h3>Optional setup</h3><p>Three quick questions about what you care about, what you'd like to build and what to avoid. Skip them if you'd rather just swipe.</p></div>
+    </div>
+  </div>
+  <div class="pair flip">
+    <div class="shot"><img src="images/studio.jpg" alt="Studio view of the idea Stagecraft Coach, with a drawing of a speaker on stage and a chat panel for changing the idea"></div>
+    <div class="feat" style="grid-template-columns:1fr">
+      <div><h3>Studio</h3><p>Ask Claude to change an idea, branch it in a new direction, or answer questions about it. Every version is kept.</p></div>
+      <div><h3>Experience it</h3><p>Claude designs a clickable preview made just for that idea. Previews build in a queue in the Experience tab while you keep swiping.</p></div>
+      <div><h3>Collection and Explore</h3><p>Keep ideas in folders, compare two or three side by side, or fuse them into one. Explore grows a map of related ideas from any starting point.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="needs">
+  <h2>What you need</h2>
+  <p class="sub">IdeaForge is a Claude artifact. There's nothing to install from this page and no separate API key to pay for.</p>
+  <div class="req">
+    <div><b>A Claude account <span class="tag need">Required</span></b><p>Sign in at claude.ai and open IdeaForge. The AI runs on your own Claude plan, and Claude asks your permission the first time.</p></div>
+    <div><b>Desktop app <span class="tag">Optional</span></b><p>In the Claude desktop app you can install IdeaForge as its own app, with its own window and icon.</p></div>
+    <div><b>Hugging Face connector <span class="tag">Optional</span></b><p>Turns each idea's picture into an AI-generated photograph using an image model on Hugging Face. Add it in Claude under Settings, Connectors. Without it, Claude draws the pictures.</p></div>
+    <div><b>Exa connector <span class="tag">Optional</span></b><p>Lets Studio research an idea on the web, such as existing competitors and technical options, with a link for every source. Without it, you get a prompt you can paste into another chat instead.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it's built</h2>
+  <p class="sub">One HTML page of plain JavaScript and CSS, no framework. It uses the features Claude gives artifacts: asking Claude, saving to your account, connectors and desktop install.</p>
+  <div class="feat">
+    <div><h3>Preferences you can see</h3><p>Reactions are scored by topic, problem, kind of AI and approach. A reason makes a reaction count at full strength for what you named, and old reactions fade over time.</p></div>
+    <div><h3>Safe previews</h3><p>Claude's previews and drawings are written in a restricted format and checked before they're shown. Code that Claude writes never runs as a script.</p></div>
+    <div><h3>Never lose work</h3><p>If the app is open in two windows, their changes are merged instead of overwriting each other. Removed ideas can be restored.</p></div>
+    <div><h3>Tested</h3><p>About 200 automated checks cover swiping, saving, learning, the preview queue and the feedback editor.</p></div>
+  </div>
+</section>
+
+<footer><span>IdeaForge, a project by <a href="https://github.com/heedman202">heedman202</a>.</span><span>Pictures and previews are made by AI and are concepts, not real products.</span></footer>
+</div>
+</body>
+</html>
